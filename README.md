@@ -37,7 +37,7 @@ Rather than drowning developers in disjointed scanner outputs and raw alert dump
 ARVE synthesizes hundreds of cross-engine findings into an executive-ready posture overview with SLA compliance windows (24h Critical, 7d High), categorized risk distributions, and 1-click **Download PDF** / **Markdown** exports. If external AI endpoints are unreachable, an integrated deterministic rule engine constructs an authoritative assessment instantly.
 
 <p align="center">
-  <img src="docs/screenshots/security-report.png" alt="ARVE Executive Security Assessment Report" width="95%" />
+  <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/7ef5bb18-6fb4-48ec-b32f-982215e0e4e5" />
 </p>
 
 ---
@@ -55,7 +55,7 @@ Every vulnerability detected across OSV-Scanner, Semgrep, Gitleaks, or CodeQL is
 ARVE streams repository tarballs in-memory, extracts commit metadata, and computes precise language breakdowns, framework identifiers, and content-addressed SHA-256 fingerprints across all source files while excluding non-code binaries and large media assets.
 
 <p align="center">
-  <img src="docs/screenshots/overview-dashboard.png" alt="ARVE Ingestion and Codebase Blueprint" width="95%" />
+  <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/908f08fc-4557-45d9-949a-7918b50cc9fd" />
 </p>
 
 ---
