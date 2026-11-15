@@ -1,7 +1,7 @@
 # ARVE — Adaptive Remediation & Verification Engine
 
 <p align="center">
-  <img src="home/arve-hero-1920x1080.png" alt="ARVE Hero Banner" width="100%" />
+  <img width="1262" height="713" alt="image" src="https://github.com/user-attachments/assets/2b42e2ed-106f-4df2-99ba-a4edd69546f9" />
 </p>
 
 <p align="center">
