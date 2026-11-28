@@ -1,276 +1,360 @@
-# ARVE
-### Adaptive Remediation & Verification Engine
+# ARVE — Adaptive Remediation & Verification Engine
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2b42e2ed-106f-4df2-99ba-a4edd69546f9" alt="ARVE application preview" width="100%" />
+  <img width="1262" height="713" alt="image" src="https://github.com/user-attachments/assets/2b42e2ed-106f-4df2-99ba-a4edd69546f9" />
 </p>
 
 <p align="center">
-  <strong>Application security analysis and code intelligence for modern software repositories.</strong>
-  <br />
-  Bring dependency risks, leaked secrets, static-analysis findings, code context, and remediation guidance into one workflow.
+  <strong>Next-Generation Application Security & Code Intelligence Platform for Modern and AI-Generated Web Codebases</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+" />
-  <img src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Docker-isolated%20scanners-2496ED?logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Celery-Redis-37814A?logo=celery&logoColor=white" alt="Celery and Redis" />
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#capabilities">Capabilities</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#getting-started">Getting started</a> ·
-  <a href="docs/HOW_TO_RUN.md">Setup guide</a>
+  <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-19.0-61DAFB?style=flat&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Neon_Cloud-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Docker-Sandboxed_Engines-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Task_Queue-Celery_%2B_Redis-37814A?style=flat&logo=celery&logoColor=white" alt="Celery" />
+  <img src="https://img.shields.io/badge/AI_Engine-Groq_GPT--OSS--120B-F55036?style=flat" alt="Groq AI" />
 </p>
 
 ---
 
-## Overview
+## 🎯 What is ARVE?
 
-Security tools often produce fragmented outputs: dependency advisories in one place, secret findings in another, and static-analysis alerts in separate formats. That makes it harder to understand the overall risk of a repository and decide what to fix first.
+Modern software engineering and AI-assisted code generation (LLM copilots, automated code generators) produce applications at unprecedented velocity. However, this velocity introduces severe security blind spots: insecure dependency combinations, hardcoded credentials, unchecked query concatenations, and unvalidated data flows.
 
-**ARVE (Adaptive Remediation & Verification Engine)** brings these signals into a unified application-security workflow. It ingests a repository snapshot, runs isolated security-analysis engines, normalizes their findings, connects alerts to source-code context, and generates an executive-oriented assessment with remediation guidance.
+**ARVE** (*Adaptive Remediation & Verification Engine*) is a unified application security auditing and code intelligence platform. It integrates containerized multi-engine security scanners (SCA, SAST, secret detection, and deep dataflow analysis) with an in-house **AST Code Intelligence Engine** and ultra-fast **AI Executive Report Synthesis** powered by Groq and Google Gemini.
 
-The project is designed to make security findings easier to inspect and act on—not to replace developer review or guarantee that a codebase is vulnerability-free.
+Rather than drowning developers in disjointed scanner outputs and raw alert dumps, ARVE normalizes every finding into a single canonical source of truth, performs deterministic fingerprinting that survives refactorings, correlates vulnerabilities with AST code symbols, and delivers executive security assessments with actionable SLA timelines and concrete code remediations.
 
-## Platform preview
+---
 
-### Executive security assessment
+## 📸 Platform Walkthrough & Screenshots
 
-The reporting workflow summarizes findings into a security posture view, highlights risk distribution and remediation priorities, and supports PDF and Markdown export. A deterministic fallback can produce an assessment when an external AI provider is unavailable.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/7ef5bb18-6fb4-48ec-b32f-982215e0e4e5" alt="ARVE executive security assessment" width="92%" />
-</p>
-
-### Repository ingestion
-
-Repository ingestion captures commit metadata, analyzes source files, detects languages and frameworks, and computes content fingerprints for the ingested snapshot.
+### 1. Executive Security Assessment Report
+ARVE synthesizes hundreds of cross-engine findings into an executive-ready posture overview with SLA compliance windows (24h Critical, 7d High), categorized risk distributions, and 1-click **Download PDF** / **Markdown** exports. If external AI endpoints are unreachable, an integrated deterministic rule engine constructs an authoritative assessment instantly.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/908f08fc-4557-45d9-949a-7918b50cc9fd" alt="ARVE repository ingestion overview" width="92%" />
+  <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/7ef5bb18-6fb4-48ec-b32f-982215e0e4e5" />
 </p>
 
-### Security findings
+---
 
-Findings from supported scanners are normalized into a common view with affected locations, package or rule context, remediation information where available, and access to underlying evidence.
+### 2. Canonical Security Findings & Concrete Remediation
+Every vulnerability detected across OSV-Scanner, Semgrep, Gitleaks, or CodeQL is unified into clean, non-intrusive cards. Raw markdown headers (`### Impact`) are automatically stripped, displaying sanitized descriptions, affected package versions, target fix versions, and verified location paths with 1-click raw evidence inspection.
 
 <p align="center">
-  <img src="docs/screenshots/security-findings.png" alt="ARVE security findings interface" width="92%" />
+  <img src="docs/screenshots/security-findings.png" alt="ARVE Security Findings View" width="95%" />
 </p>
 
-## Capabilities
+---
 
-### Multi-engine security analysis
+### 3. Repository Overview & Ingestion Telemetry
+ARVE streams repository tarballs in-memory, extracts commit metadata, and computes precise language breakdowns, framework identifiers, and content-addressed SHA-256 fingerprints across all source files while excluding non-code binaries and large media assets.
 
-| Engine | Focus | Role in ARVE |
-|---|---|---|
-| [OSV-Scanner](https://github.com/google/osv-scanner) | Software composition analysis | Identifies known vulnerabilities in supported dependency manifests and lockfiles |
-| [Gitleaks](https://github.com/gitleaks/gitleaks) | Secret detection | Detects credentials and other secret-like material; ARVE redacts detected secret values during processing |
-| [Semgrep](https://github.com/semgrep/semgrep) | Static application security testing | Applies configured rules for security-relevant code patterns |
-| [CodeQL](https://codeql.github.com/) | Deep static analysis | Runs the configured CodeQL analysis and consumes SARIF results |
+<p align="center">
+  <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/908f08fc-4557-45d9-949a-7918b50cc9fd" />
+</p>
 
-Scanner execution is containerized. The repository documents isolation controls including read-only source mounts, disabled network access for scanner containers, non-root execution, resource limits, and execution timeouts.
+---
 
-### Code intelligence
-
-ARVE includes an in-house, multi-language parsing and code-intelligence subsystem. It extracts source-level symbols and relationships to provide more context around security findings.
-
-- Parses Python, JavaScript, TypeScript, Java, PHP, and Go.
-- Extracts functions, methods, classes, and imports.
-- Detects supported framework routes and intra-project calls.
-- Resolves selected cross-file references conservatively.
-- Associates findings with enclosing code symbols when a reliable match is available.
-
-### Unified findings
-
-Scanner outputs are mapped into a canonical finding model so results from different tools can be presented and queried consistently.
-
-- Common finding representation across engines.
-- Deterministic SHA-256 fingerprints for stable finding identity.
-- Evidence and source-location context.
-- Partial-scan handling so a failed scanner does not discard successful engine results.
-
-### Assessment and remediation workflow
-
-- AI-assisted executive assessment using configured Groq and Google Gemini integrations.
-- Deterministic rule-based report fallback when an external provider is unavailable.
-- Risk summaries and remediation priorities.
-- PDF and Markdown report exports.
-
-AI-generated content is an aid to triage and communication. Validate remediation advice and security conclusions against source code and scanner evidence.
-
-## Architecture
-
-At a high level, ARVE follows this pipeline:
+## 🏗️ System Architecture
 
 ```mermaid
-flowchart TB
-    A[Repository source] --> B[Ingestion and snapshot]
-    B --> C[Isolated security scanners]
-    B --> D[Code intelligence engine]
-    C --> E[Finding normalization]
-    D --> F[Symbol and code context]
-    E --> G[(PostgreSQL)]
-    F --> G
-    G --> H[Assessment and report generation]
-    H --> I[React dashboard]
-    I --> J[PDF / Markdown export]
+flowchart TD
+    subgraph Ingestion ["1. Codebase Ingestion (Phase 2)"]
+        GH[GitHub OAuth / REST API] -->|Stream Tarball in Memory| INGEST[Ingestion & Normalizer]
+        INGEST -->|Exclude Binaries / Size Limits| SNAPSHOT[(Phase 2 Source Snapshot)]
+        SNAPSHOT -->|Pin 40-char Commit SHA| DB_RUN[AnalysisRun & RepositoryFiles]
+    end
+
+    subgraph SecurityEngines ["2. Containerized Multi-Engine Scanners (Phase 3 & 4A)"]
+        SNAPSHOT --> OSV[OSV-Scanner Container<br/>SCA Dependency Audit]
+        SNAPSHOT --> GL[Gitleaks Container<br/>Secret & Token Detection]
+        SNAPSHOT --> SG[Semgrep Container<br/>Polyglot SAST Rulepacks]
+        SNAPSHOT --> CQL[CodeQL Container 2.27.1<br/>Deep Interprocedural SAST]
+    end
+
+    subgraph ASTEngine ["3. AST Code Intelligence Engine"]
+        SNAPSHOT --> AST_PARSER[Multi-Language AST Engine<br/>Python, TS/JS, Java, Go, PHP]
+        AST_PARSER --> SYMBOLS[Functions, Classes, Imports]
+        AST_PARSER --> ROUTES[Web Endpoints & Call Graphs]
+        AST_PARSER --> REACH[Security Reachability Mapping]
+    end
+
+    subgraph Normalization ["4. Canonical Security Normalization"]
+        OSV --> MAP_OSV[OSV Finding Mapper]
+        GL -->|In-Flight Redaction| MAP_GL[Gitleaks Finding Mapper]
+        SG --> MAP_SG[Semgrep Finding Mapper]
+        CQL --> MAP_CQL[CodeQL SARIF Mapper]
+        
+        MAP_OSV & MAP_GL & MAP_SG & MAP_CQL --> CANONICAL[Canonical NormalizedFinding Contract]
+        CANONICAL --> FP[Deterministic SHA-256 Fingerprinting<br/>Line-Independent Identity]
+    end
+
+    subgraph Persistence ["5. Storage & Cloud Artifacts"]
+        FP --> NEON[(Neon Serverless PostgreSQL<br/>security_findings)]
+        SYMBOLS & ROUTES --> NEON
+        OSV & GL & SG & CQL -->|Raw SARIF & JSON| B2[(Backblaze B2 Object Storage)]
+    end
+
+    subgraph Synthesis ["6. Report Synthesis & UI Presentation"]
+        NEON --> REPORT_GEN[Report Generator Service]
+        REPORT_GEN -->|Compressed Payload <4k Tokens| GROQ[Groq AI: openai/gpt-oss-120b]
+        REPORT_GEN -.->|Fallback on Quota/Offline| DET_ENG[Deterministic Rule-Based Engine]
+        GROQ & DET_ENG --> SEC_REPORT[Executive Security Report]
+        
+        SEC_REPORT & NEON --> UI[React 19 Dashboard<br/>PDF Export & Remediation UI]
+    end
 ```
 
-### Main components
+---
 
-| Component | Responsibility |
-|---|---|
-| React + TypeScript frontend | Repository views, scan workflow, findings, code intelligence, and reports |
-| FastAPI backend | API endpoints and application services |
-| Ingestion subsystem | Repository retrieval, source filtering, and snapshot metadata |
-| Scanner runner | Containerized execution and scanner artifact collection |
-| AST engine | Multi-language parsing and source-context extraction |
-| Normalization layer | Maps scanner output into the canonical finding model |
-| PostgreSQL | Persists projects, analysis runs, and findings |
-| Celery + Redis | Executes analysis jobs outside the HTTP request lifecycle |
-| Report services | AI-assisted synthesis and deterministic fallback |
+## ✨ Implemented Core Features
 
-## Technology stack
+### 1. Multi-Engine Containerized Security Scanners
+- **OSV-Scanner (SCA)**: Scans dependency manifests and lockfiles (`package-lock.json`, `requirements.txt`, `go.sum`, `pom.xml`, `yarn.lock`, `pnpm-lock.yaml`) against Google's Open Source Vulnerabilities database.
+- **Gitleaks (Secret Detection)**: Identifies leaked private keys, API credentials, and authorization tokens with mandatory in-flight redaction (never persists raw secrets to disk or database).
+- **Semgrep (Polyglot SAST)**: Curated ARVE security rules covering SQL injection, command execution, path traversal, SSRF, XSS, insecure TLS verification, and unsafe deserialization across **Python, JavaScript/TypeScript, Go, and PHP**.
+- **CodeQL (Deep SAST)**: Pinned `arve-codeql:2.27.1` container performing deep taint tracking and interprocedural dataflow analysis, emitting standard SARIF 2.1.0 output.
+- **Docker Hardening & Isolation**: Scanners execute with `--network=none` (offline), read-only source mounts (`:ro`), in-memory `/tmp` tmpfs volumes, non-root users (`1000:1000`), CPU/memory limits, and strict process timeouts.
 
-| Area | Technologies |
-|---|---|
-| Frontend | React 19, TypeScript, Vite |
-| Backend | Python 3.12+, FastAPI |
-| Data layer | PostgreSQL, SQLAlchemy, Alembic |
-| Background jobs | Celery, Redis |
-| Security analysis | OSV-Scanner, Gitleaks, Semgrep, CodeQL |
-| Isolation | Docker |
-| AI integrations | Groq, Google Gemini |
-| Artifact storage | Backblaze B2 / S3-compatible storage |
+### 2. Multi-Language AST Code Intelligence Engine
+- **Dedicated Parser**: Built under `backend/app/ast/engine/`, independent of third-party language servers.
+- **Language Coverage**: Parses **Python, TypeScript, JavaScript, Java, PHP, and Go**.
+- **Semantic Extraction**: Extracts declared functions, methods, classes, module imports, framework routes, and intra-project function calls.
+- **Conservative Symbol Resolution**: Unambiguous cross-file resolution (Python module resolution and TypeScript/JavaScript relative paths: `.ts`, `.tsx`, `.js`, `.jsx`, `index.*`). Leaves ambiguous calls unresolved rather than guessing.
+- **Finding Correlation**: Maps normalized security findings to the exact enclosing code function or class context.
 
-## Getting started
+### 3. Canonical Finding Normalization & Deterministic Fingerprints
+- **Single Source of Truth**: Unified Pydantic schema `NormalizedFinding` persisted into PostgreSQL (`security_findings`).
+- **Line-Independent Identity**: Fingerprint computed via `SHA256(engine | type | rule_id | file_path | package_name | vulnerability_id)`. Vulnerabilities retain their identity across code edits and line-number shifts.
+- **Fault-Tolerant Partial Scans**: If one scanner container fails or times out, healthy engines persist their findings under a `PARTIAL` scan state without losing scan data.
 
-For the complete setup—including Docker configuration, environment variables, worker startup, and troubleshooting—see **[docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md)**.
+### 4. High-Speed AI Security Assessment Reports
+- **Multi-Provider LLM Integration**: Fast synthesis powered by **Groq** (`openai/gpt-oss-120b`, `llama-3.3-70b-versatile`) and **Google Gemini**.
+- **Token-Optimized Compression**: Aggressive payload serialization clusters hundreds of findings by package/CWE, selecting top representative exemplars to compress prompt payloads under 4,000 tokens for ~2-second generation.
+- **Deterministic Rule-Based Fallback**: If LLM endpoints face rate limits, network outages, or quota exhaustion, an integrated fallback engine generates an authoritative security assessment directly from canonical rules and CVSS distributions.
+- **Sanitized Typography**: Dual-layer regex filtering removes unescaped markdown headers (`### Impact`) and formats package names and fixed versions in minimalist, high-contrast UI typography.
+- **Export Formats**: One-click **PDF Generation** (browser-native printable stylesheet) and raw **Markdown Export**.
+
+### 5. Enterprise Data & Queue Infrastructure
+- **Neon Cloud PostgreSQL**: Serverless database handling multi-scan lifecycle tracking, project metadata, and finding suppression records.
+- **Backblaze B2 S3 Storage**: Ephemeral scan workspaces upload raw engine artifacts (`codeql.sarif`, `semgrep.sarif`, `osv.json`, `gitleaks.json`, `ast-output.json`) directly to private cloud storage.
+- **Celery + Redis Distributed Queue**: Scan jobs run outside the HTTP lifecycle with late task acknowledgments (`task_acks_late=True`) and fair distribution (`worker_prefetch_multiplier=1`).
+
+---
+
+## 🗂️ Repository Structure
+
+```text
+ARVE/
+├── backend/
+│   ├── alembic/                      # Database schema migrations
+│   ├── app/
+│   │   ├── ai/                       # Multi-provider LLM adapters (Groq, Gemini)
+│   │   ├── analyzer/                 # Project language & framework detection
+│   │   ├── api/                      # REST API routes (auth, scans, findings, reports, ast)
+│   │   ├── ast/                      # AST Code Intelligence Engine
+│   │   │   ├── engine/               # Polyglot parsers (Python, TS/JS, Java, Go, PHP)
+│   │   │   ├── models/               # Semantic symbol, call, and graph models
+│   │   │   └── services/             # AST run orchestration & finding context mapping
+│   │   ├── core/                     # Database engine, settings, and Celery setup
+│   │   ├── ingestion/                # GitHub client, in-memory tarball extractor, filters
+│   │   ├── models/                   # SQLAlchemy ORM models (Scan, SecurityFinding, Project)
+│   │   ├── reports/                  # AI report generator & deterministic fallback engine
+│   │   ├── scanner/                  # Docker container runner, artifact store, execution service
+│   │   ├── schemas/                  # Pydantic validation schemas
+│   │   └── security/                 # Engine mappers (OSV, Gitleaks, Semgrep, CodeQL)
+│   └── tests/                        # Pytest suite (AST, AI reports, mappers, normalizers)
+├── docker/
+│   ├── codeql/                       # Pinned CodeQL Dockerfile & execution script
+│   └── semgrep/                      # Semgrep execution definitions
+├── docs/                             # Architecture documentation & decisions
+│   ├── decisions.md                  # Comprehensive ADR log (ADR-001 to ADR-057)
+│   ├── decision.md                   # Quick-reference architectural index
+│   ├── HOW_TO_RUN.md                 # Step-by-step local & production run instructions
+│   ├── ARVE_DESIGN.md                # High-level architecture & system design
+│   ├── ARVE_DEVELOPMENT_PLAN.md      # Detailed multi-phase engineering roadmap
+│   ├── AST_HANDOFF.md                # AST code intelligence subsystem handoff
+│   ├── SECURITY_ENGINE.md            # SAST security engine specifications
+│   └── screenshots/                  # Verified platform UI screenshots
+├── frontend/
+│   ├── src/
+│   │   ├── components/               # UI components (Navbar, ScanReportView, Findings)
+│   │   ├── context/                  # AuthContext, RepositoryContext (with deduplication)
+│   │   ├── pages/                    # Overview, Repository, Code Intelligence, Findings, Settings
+│   │   └── services/                 # Axios backend API client
+│   ├── package.json
+│   └── vite.config.ts
+├── home/                             # Design artwork, SVG logos, and vector assets
+├── docker-compose.yml                # Multi-service container orchestration
+├── package.json                      # Unified root script configuration
+└── run.py                            # Unified local dev server launcher
+```
+
+---
+
+## 🚀 Getting Started
+
+> **Detailed Setup Guide:** For complete step-by-step local execution, Docker daemon configuration, Celery worker flags, and troubleshooting, see [docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md).
 
 ### Prerequisites
+- **Python**: 3.12 or newer
+- **Node.js**: 20.x or newer (with `npm`)
+- **Docker**: Docker Engine 24+ (for containerized scanners)
+- **Redis**: 7.x (for Celery scan queue)
 
-- Python 3.12 or newer
-- Node.js 20 or newer and npm
-- Docker Engine (for containerized scanner execution)
-- Redis 7.x
-- PostgreSQL database
-- API credentials for any external services you enable
-
-### 1. Clone the repository
+### 1. Clone & Configure Environment
 
 ```bash
 git clone https://github.com/IshanG2111/ARVE.git
 cd ARVE
 ```
 
-### 2. Configure environment
+#### Backend Environment (`backend/.env`):
+Create `backend/.env` from `backend/.env.example`:
 
-Create the backend environment file from the provided example:
+```ini
+# Application
+PROJECT_NAME="ARVE Security Platform"
+ENVIRONMENT="development"
+SECRET_KEY="your-secure-random-secret-key"
 
-```bash
-cp backend/.env.example backend/.env
+# Database (Neon Serverless PostgreSQL or local PostgreSQL)
+DATABASE_URL="postgresql://user:password@ep-sample-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require"
+
+# Task Queue (Redis + Celery)
+REDIS_URL="redis://localhost:6379/0"
+SCAN_QUEUE_BACKEND="celery"
+
+# AI Executive Report Generation
+GROQ_API_KEY="gsk_your_groq_api_key_here"
+GROQ_MODEL="openai/gpt-oss-120b"
+# GEMINI_API_KEY="your_gemini_api_key"  # Optional secondary provider
+
+# Scanner Engine Toggles
+SCANNER_ENABLE_OSV=true
+SCANNER_ENABLE_GITLEAKS=true
+SCANNER_ENABLE_SEMGREP=true
+SCANNER_ENABLE_CODEQL=true
+
+# Cloud Artifact Storage (Backblaze B2 / S3 compatible)
+B2_APPLICATION_KEY_ID="your_b2_key_id"
+B2_APPLICATION_KEY="your_b2_application_key"
+B2_BUCKET_NAME="arve-scan-artifacts"
+B2_ENDPOINT_URL="https://s3.us-east-005.backblazeb2.com"
 ```
 
-Configure the values required by your environment, including the database connection, application secret, Redis connection, and optional AI and object-storage credentials.
-
-Create the frontend environment file:
-
-```bash
-cat > frontend/.env <<'EOF'
-VITE_API_URL=http://127.0.0.1:8000
-EOF
+#### Frontend Environment (`frontend/.env`):
+```ini
+VITE_API_URL="http://127.0.0.1:8000"
 ```
 
-Do not commit real credentials. Keep local environment files out of version control.
+---
 
-### 3. Start the application
+### 2. Run Locally
 
-The repository includes a unified development launcher:
+#### Option A: Unified Launcher
+Use the built-in development runner:
 
 ```bash
 python run.py
 ```
 
-For manual service startup and the exact worker/backend/frontend commands, follow [docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md).
+#### Option B: Manual Service Startup
 
-### 4. Open the frontend
-
-The documented local frontend URL is:
-
-```text
-http://localhost:5173
-```
-
-## Testing
-
-The repository includes backend tests for core services, scanner mappings, AST functionality, and report generation.
-
-Run the backend test suite:
-
+**Terminal 1 — Redis Server:**
 ```bash
-pytest backend/tests/ -v
+redis-server
 ```
 
-Run the frontend production build:
+**Terminal 2 — Celery Worker:**
+```bash
+cd backend
+celery -A app.core.celery_app worker --loglevel=info --pool=threads --concurrency=4
+```
 
+**Terminal 3 — FastAPI Backend:**
+```bash
+cd backend
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+**Terminal 4 — React Frontend:**
 ```bash
 cd frontend
 npm install
-npm run build
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Use the setup guide for environment-specific test prerequisites.
-
-## Security and privacy considerations
-
-ARVE handles source code and security-sensitive scan output. When operating it:
-
-- Use dedicated credentials with the minimum permissions required.
-- Keep API keys and database credentials in environment variables or a secret manager.
-- Review repository access and data-retention settings before scanning private code.
-- Treat scanner output and AI-generated recommendations as inputs for human review.
-- Keep scanner images and dependencies updated.
-- Do not expose scan artifacts or reports publicly unless intended.
-
-The scanner execution configuration includes isolation measures, and Gitleaks findings are redacted during processing. These controls reduce exposure but should not be interpreted as a guarantee of complete security.
-
-## Project documentation
-
-Further engineering detail lives in the repository:
-
-| Document | What it covers |
-|---|---|
-| [Local setup and operations](docs/HOW_TO_RUN.md) | Running services and troubleshooting |
-| [System design](docs/ARVE_DESIGN.md) | High-level design and subsystem boundaries |
-| [Architecture decisions](docs/decisions.md) | Recorded architectural decisions |
-| [Security engine](docs/SECURITY_ENGINE.md) | Scanner and finding pipeline details |
-| [Development plan](docs/ARVE_DEVELOPMENT_PLAN.md) | Development phases and planned work |
-| [AST handoff](docs/AST_HANDOFF.md) | Code-intelligence subsystem notes |
-
-## Scope and limitations
-
-ARVE aggregates the output of configured security engines and adds source-code context. Its coverage depends on the repository contents, enabled scanners, scanner rules and versions, language support, and runtime configuration.
-
-- A clean scan does not prove that a repository is secure.
-- Static-analysis results can include false positives and false negatives.
-- Code-context resolution is conservative; some relationships may remain unresolved.
-- AI-generated summaries and remediation suggestions require human verification.
-- Some integrations require external services and valid credentials.
-
-## License
-
-Check the repository's [LICENSE](LICENSE) file for the terms that apply to this project.
+Visit **`http://localhost:5173`** in your browser.
 
 ---
 
-<p align="center">
-  <sub>ARVE — turning fragmented security signals into a clearer remediation workflow.</sub>
-</p>
+## 🧪 Testing & Verification
+
+The backend includes a comprehensive test suite covering the multi-engine normalization pipeline, AST language parsers, and AI report synthesis:
+
+```bash
+# Run all backend unit and integration tests
+pytest backend/tests/ -v
+
+# Run AST engine and AI reporting tests specifically
+pytest backend/tests/test_ast_*.py backend/tests/test_ai_and_reports.py -v
+```
+
+To verify the frontend TypeScript build:
+
+```bash
+cd frontend
+npm run build
+```
+
+---
+
+## 🏛️ Architectural Decision Records (ADRs)
+
+ARVE enforces a strict Architecture Decision Record standard. Key decisions are documented under [`docs/decisions.md`](docs/decisions.md):
+
+- **ADR-001**: Modular Monolith over Microservices
+- **ADR-008**: Commit Pinning & In-Memory Streaming Tarball Extraction
+- **ADR-013**: Docker-Based Scanner Isolation (`--network=none`, non-root)
+- **ADR-017**: Canonical NormalizedFinding Schema Contract
+- **ADR-018**: Line-Independent Deterministic SHA-256 Fingerprinting
+- **ADR-026**: Custom AST-First Semantic Code Intelligence
+- **ADR-030**: Secret Redaction and Non-Persistence
+- **ADR-034**: Parallel Tri-Scanner Orchestration (OSV, Gitleaks, Semgrep)
+- **ADR-040**: CodeQL Deep SAST Integration with SARIF 2.1.0
+- **ADR-053**: Multi-Provider LLM Security Reports (Groq + Gemini + Fallback)
+- **ADR-054**: Token-Optimized Payload Serialization for High-Speed Inference
+- **ADR-055**: Decommissioning Premature Attack Graph in Favor of True AST Intelligence
+- **ADR-056**: Dual-Layer Markdown Sanitization & Clean UI Typography
+- **ADR-057**: Neon Serverless PostgreSQL Data Layer & Repository Deduplication
+
+---
+
+## 🧭 Engineering Truth & Scope Boundaries
+
+In accordance with our commitment to engineering integrity, here is an explicit distinction between what ARVE **has implemented** and what remains on the **future research roadmap**:
+
+| Capability | Status | Implementation Details |
+|---|---|---|
+| **SCA Dependency Scanning** | ✅ **Implemented** | Containerized OSV-Scanner for Python, JS/TS, Go, Java |
+| **Secret & Token Detection** | ✅ **Implemented** | Containerized Gitleaks with automated in-flight redaction |
+| **Pattern-Based SAST** | ✅ **Implemented** | Semgrep with curated rules for Python, TS/JS, Go, PHP |
+| **Deep Dataflow SAST** | ✅ **Implemented** | Pinned CodeQL 2.27.1 container emitting merged SARIF |
+| **Multi-Language AST Engine** | ✅ **Implemented** | In-house AST extraction for Python, TS/JS, Java, PHP, Go |
+| **Executive Security Reports** | ✅ **Implemented** | Groq & Gemini AI synthesis + deterministic fallback + PDF |
+| **Canonical Fingerprinting** | ✅ **Implemented** | Deterministic SHA-256 identity hash surviving code shifts |
+| **Automated Exploit Generation** | 📅 **Roadmap** | Full synthetic exploit path execution (mockups removed) |
+| **Autonomous Git Pull Request Fixes**| 📅 **Roadmap** | ARVE provides reviewable code diffs; auto-PRs are planned |
+| **Dynamic Web Crawling (DAST)** | 📅 **Roadmap** | Cryptographic domain ownership verification implemented; active crawler planned |
+
+---
+
+## 📄 License
+
+This project is licensed under the terms of the MIT License. See `LICENSE` for details.
